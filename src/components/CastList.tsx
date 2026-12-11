@@ -1,15 +1,17 @@
-import { movies } from "../data/movies";
+import type { Movie } from "../types";
 
-export default function CastList() {
-  const cast = movies[0].casting;
+type Props = {
+  movie: Movie;
+};
 
+export default function CastList({ movie }: Props) {
   return (
-    <section id="cast">
+    <section id="casting">
       <h3 className="mb-4 border-l-4 border-sky-400 pl-3 text-2xl font-bold">
         출연진
       </h3>
       <div className="grid gap-4 sm:grid-cols-2">
-        {cast.map((actor) => (
+        {movie.casting.map((actor) => (
           <article
             key={actor.id}
             className="flex items-center gap-4 rounded-2xl bg-stone-900 p-4"

@@ -1,8 +1,12 @@
-import { movies } from "../data/movies";
+import type { Movie } from "../types";
 
-export default function Synopsis() {
-  const movie = movies[0];
+// 이 컴포넌트가 받는 props 정의
+type Props = {
+  // 영화 정보
+  movie: Movie;
+};
 
+export default function Synopsis({ movie }: Props) {
   return (
     <section id="synopsis">
       <h3 className="mb-4 border-l-4 border-sky-400 pl-3 text-2xl font-bold">
